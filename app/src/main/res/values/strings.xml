@@ -1,0 +1,273 @@
+<resources>
+    <string name="app_name">SafeWalk</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">SafeWalk</string>
+    <string name="welcome_subtitle">Your smart personal safety assistant</string>
+    <string name="welcome_description">Walk with confidence. Share your journey, detect unusual events and call for help in seconds.</string>
+    <string name="btn_login">Log in</string>
+    <string name="btn_create_account">Create an account</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Toolbar titles -->
+    <string name="toolbar_register">Create account</string>
+    <string name="toolbar_forgot">Forgot password</string>
+    <string name="toolbar_profile">Profile</string>
+    <string name="toolbar_emergency_contact">Emergency contact</string>
+    <string name="toolbar_start_walk">Start Safe Walk</string>
+    <string name="toolbar_active_walk">Safe walk in progress</string>
+    <string name="toolbar_history">Journey history</string>
+    <string name="toolbar_settings">Settings</string>
+
+    <!-- Auth -->
+    <string name="login_heading">Welcome back</string>
+    <string name="login_subheading">Log in to continue your safe journeys.</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="hint_full_name">Full name</string>
+    <string name="hint_phone">Phone number</string>
+    <string name="btn_forgot_password">Forgot password?</string>
+    <string name="login_no_account">Don\'t have an account?</string>
+    <string name="register_heading">Create your account</string>
+    <string name="register_subheading">It only takes a minute to set up your safety profile.</string>
+    <string name="register_have_account">Already have an account?</string>
+    <string name="btn_register">Sign up</string>
+    <string name="forgot_heading">Reset your password</string>
+    <string name="forgot_subheading">Enter your email and we will send you a link to reset your password.</string>
+    <string name="btn_send_reset">Send reset link</string>
+    <string name="msg_phase4">Authentication will be connected to Firebase in Phase 4.</string>
+
+    <!-- Home -->
+    <string name="home_hello">Hello,</string>
+    <string name="sample_user_name">Sarra</string>
+    <string name="safety_status_safe">You are safe</string>
+    <string name="safety_status_idle">No active journey</string>
+    <string name="btn_start_walk">Start Safe Walk</string>
+    <string name="btn_sos">SOS Emergency</string>
+    <string name="section_emergency_contact">Emergency contact</string>
+    <string name="sample_contact_name">Amine Ben Salah</string>
+    <string name="sample_contact_phone">+216 20 123 456</string>
+    <string name="btn_edit">Edit</string>
+    <string name="section_recent_journeys">Recent journeys</string>
+    <string name="cd_profile">Open profile</string>
+
+    <!-- Journeys -->
+    <string name="journey_stats_format">%1$d min • %2$.1f km</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_emergency">Emergency</string>
+
+    <!-- Settings -->
+    <string name="settings_account">Account</string>
+    <string name="settings_profile">Profile</string>
+    <string name="settings_profile_sub">Name, email and phone number</string>
+    <string name="settings_contact_sub">Who receives your alerts</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notifications_title">Journey and safety notifications</string>
+    <string name="settings_detection">Movement detection</string>
+    <string name="settings_sensitivity">Sensitivity</string>
+    <string name="settings_sensitivity_help">Higher sensitivity detects more events but can cause more false alarms.</string>
+    <string name="sensitivity_low">Low</string>
+    <string name="sensitivity_medium">Medium</string>
+    <string name="sensitivity_high">High</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_value">English</string>
+    <string name="btn_logout">Log out</string>
+    <string name="settings_version">SafeWalk v1.0</string>
+
+    <!-- Profile -->
+    <string name="sample_user_fullname">Sarra Trabelsi</string>
+    <string name="sample_user_email">sarra@example.com</string>
+    <string name="sample_user_phone">+216 22 000 111</string>
+    <string name="avatar_initial">S</string>
+    <string name="btn_save">Save changes</string>
+    <string name="msg_phase5">Saving will be connected to Firebase in Phase 5.</string>
+
+    <!-- Emergency contact -->
+    <string name="contact_info">This person receives your location when you press SOS or when an unusual-movement alert is not cancelled.</string>
+    <string name="hint_contact_name">Contact name</string>
+    <string name="hint_contact_phone">Contact phone number</string>
+    <string name="btn_save_contact">Save contact</string>
+    <string name="btn_delete_contact">Delete contact</string>
+
+    <!-- Start walk -->
+    <string name="hint_destination">Destination</string>
+    <string name="error_destination_required">Please enter a destination</string>
+    <string name="walk_duration_title">Estimated duration</string>
+    <string name="duration_minutes_format">%1$d min</string>
+    <string name="walk_contact_title">Emergency contact</string>
+    <string name="btn_change">Change</string>
+    <string name="walk_privacy_note">Your location is shared only with your emergency contact, and only during a journey.</string>
+    <string name="btn_start_journey">Start journey</string>
+
+    <!-- Active walk -->
+    <string name="map_placeholder">Map will appear here (Phase 8)</string>
+    <string name="stat_elapsed">Elapsed</string>
+    <string name="stat_distance">Distance</string>
+    <string name="stat_expected">Expected</string>
+    <string name="stat_elapsed_value">00:00</string>
+    <string name="stat_distance_value">0.0 km</string>
+    <string name="walk_destination_label">Destination</string>
+    <string name="active_walk_note">Live GPS tracking is added in Phase 8.</string>
+    <string name="btn_sos_short">SOS</string>
+    <string name="btn_end_journey">End journey</string>
+
+    <!-- SOS -->
+    <string name="sos_title">Emergency alert</string>
+    <string name="sos_subtitle">Use the buttons below. SafeWalk opens your phone or messaging app and you must press Call or Send there. SafeWalk cannot confirm that anyone received your alert.</string>
+    <string name="sos_location_label">Latest location</string>
+    <string name="sos_location_waiting">Searching for your location…</string>
+    <string name="btn_call_contact">Call emergency contact</string>
+    <string name="btn_send_location">Send location message</string>
+    <string name="btn_im_safe">I\'m safe, cancel</string>
+    <string name="msg_phase9">Calling and messaging are added in Phase 9.</string>
+
+    <!-- Phase 4 Auth Strings -->
+    <string name="btn_please_wait">Please wait…</string>
+    <string name="error_name_required">Please enter your full name</string>
+    <string name="error_name_invalid">Name must be 2 to 50 letters (spaces, hyphens and apostrophes allowed)</string>
+    <string name="error_email_required">Please enter your email</string>
+    <string name="error_email_invalid">Enter a valid email address</string>
+    <string name="error_phone_required">Please enter your phone number</string>
+    <string name="error_phone_invalid">Enter a valid phone number (8 to 15 digits, optional +)</string>
+    <string name="error_password_required">Please enter your password</string>
+    <string name="error_password_short">Password must be at least 8 characters</string>
+    <string name="error_password_weak">Password must contain at least one letter and one digit</string>
+    <string name="error_confirm_required">Please confirm your password</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_invalid_credentials">Incorrect email or password</string>
+    <string name="error_email_in_use">An account with this email already exists</string>
+    <string name="error_network">No internet connection. Check your network and try again</string>
+    <string name="error_too_many_requests">Too many attempts. Please wait a few minutes and try again</string>
+    <string name="error_generic">Something went wrong. Please try again</string>
+    <string name="msg_reset_sent">If an account exists for this email, a reset link has been sent.</string>
+
+    <!-- Phase 5 Profile & Emergency Contact Strings -->
+    <string name="btn_retry">Retry</string>
+    <string name="btn_add">Add</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="msg_profile_saved">Profile updated</string>
+    <string name="msg_contact_saved">Emergency contact saved</string>
+    <string name="msg_contact_deleted">Emergency contact deleted</string>
+    <string name="contact_loading">Loading…</string>
+    <string name="contact_none_title">No emergency contact</string>
+    <string name="contact_none_sub">Add one to enable SOS alerts</string>
+    <string name="contact_failed_title">Unable to load contact</string>
+    <string name="contact_failed_sub">Check your connection and try again</string>
+    <string name="dialog_delete_contact_title">Delete emergency contact?</string>
+    <string name="dialog_delete_contact_message">SOS alerts will have no one to notify until you add a new contact.</string>
+    <string name="error_contact_name_required">Please enter the contact\'s name</string>
+    <string name="error_contact_phone_required">Please enter the contact\'s phone number</string>
+    <string name="error_permission">You do not have permission to do this. Please log in again.</string>
+    <string name="error_contact_load">Could not load your emergency contact</string>
+    <string name="error_profile_load">Could not load your profile</string>
+
+    <!-- Phase 6 Home Dashboard Strings -->
+    <string name="greeting_morning">Good morning,</string>
+    <string name="greeting_afternoon">Good afternoon,</string>
+    <string name="greeting_evening">Good evening,</string>
+    <string name="home_name_fallback">SafeWalker</string>
+    <string name="status_checking">Checking your setup…</string>
+    <string name="status_checking_sub">One moment</string>
+    <string name="status_ready">Ready for your walk</string>
+    <string name="status_ready_sub">Emergency contact set. No active journey.</string>
+    <string name="status_setup_needed">Setup incomplete</string>
+    <string name="status_setup_needed_sub">Add an emergency contact to enable SOS alerts</string>
+    <string name="status_unknown">Setup status unavailable</string>
+    <string name="status_unknown_sub">Check your connection and try again</string>
+    <string name="setup_card_title">Finish your setup</string>
+    <string name="setup_card_message">Your emergency contact receives your location when you press SOS. Add one before your first walk.</string>
+    <string name="setup_failed_title">Could not check your emergency contact</string>
+    <string name="setup_failed_message">Check your connection and try again.</string>
+    <string name="btn_add_contact">Add emergency contact</string>
+    <string name="btn_view_all">View all</string>
+    <string name="journeys_empty_title">No journeys yet</string>
+    <string name="journeys_empty_sub">Your walks will appear here once you complete one.</string>
+    <string name="cd_settings">Open settings</string>
+
+    <!-- Phase 7 Journey Strings -->
+    <string name="error_destination_too_long">Destination must be 100 characters or less</string>
+    <string name="error_contact_required_for_walk">Add an emergency contact before starting a journey</string>
+    <string name="msg_contact_loading_wait">Loading your emergency contact. Try again in a moment</string>
+    <string name="walk_end_dialog_title">End this journey?</string>
+    <string name="walk_end_dialog_message">Your journey will be saved as completed.</string>
+    <string name="msg_journey_completed">Journey completed</string>
+    <string name="msg_no_active_journey">No active journey found</string>
+    <string name="walk_overdue_note">Estimated time exceeded. Press End journey when you arrive.</string>
+    <string name="error_walk_load">Could not load your journey</string>
+    <string name="btn_resume_walk">Resume Safe Walk</string>
+    <string name="status_active">Journey in progress</string>
+    <string name="status_active_sub">Open it to see the timer or to end it</string>
+
+    <!-- Phase 8 Map & GPS Strings -->
+    <string name="gps_searching">Searching for GPS signal…</string>
+    <string name="gps_good">GPS signal good (±%1$d m)</string>
+    <string name="gps_fair">GPS signal fair (±%1$d m)</string>
+    <string name="gps_weak">GPS signal weak (±%1$d m). Move to an open area</string>
+    <string name="gps_lost">GPS signal lost. Waiting for a new position…</string>
+    <string name="gps_permission_needed">Precise location is needed to track your walk</string>
+    <string name="gps_turned_off">Location is turned off on your phone</string>
+    <string name="btn_allow_location">Allow</string>
+    <string name="btn_open_settings">Settings</string>
+    <string name="btn_continue">Continue</string>
+    <string name="btn_not_now">Not now</string>
+    <string name="btn_recenter">Recenter</string>
+    <string name="location_rationale_title">Allow location access?</string>
+    <string name="location_rationale_message">SafeWalk uses your precise location only during a journey, to show your position, measure the distance walked and let you share it with your emergency contact. Tracking stops when you end the journey.</string>
+    <string name="map_start_marker">Start</string>
+    <string name="map_attribution">© OpenStreetMap contributors</string>
+    <string name="notif_channel_tracking_name">Journey tracking</string>
+    <string name="notif_channel_tracking_desc">Shown while SafeWalk tracks your location during a journey</string>
+    <string name="notif_tracking_title">SafeWalk journey in progress</string>
+    <string name="notif_tracking_text">Your location is used to track this journey. End the journey in the app to stop.</string>
+
+    <!-- Phase 9 SOS Strings -->
+    <string name="sos_location_found">Location found (±%1$d m, %2$s)</string>
+    <string name="sos_location_found_noacc">Location found (%1$s)</string>
+    <string name="sos_location_unavailable">Location unavailable. Your message will say so</string>
+    <string name="sos_location_no_permission">Location permission not granted. Your message will not include a position</string>
+    <string name="sos_note_default">SafeWalk cannot confirm that a call or message was received.</string>
+    <string name="sos_contact_missing">Add an emergency contact to use these buttons</string>
+    <string name="sos_opened_message">Messaging app opened. Press Send there. SafeWalk cannot confirm delivery.</string>
+    <string name="sos_opened_call">Phone app opened. Press Call there.</string>
+    <string name="sos_log_saving">Saving emergency record…</string>
+    <string name="sos_log_saved">Emergency record saved in your history</string>
+    <string name="sos_log_failed">Emergency record not saved yet (no connection?). Your call and message still work.</string>
+    <string name="sos_message_with_location">SOS from SafeWalk: I need help. My last known location (%1$s, accuracy about %2$d m): %3$s</string>
+    <string name="sos_message_with_location_noacc">SOS from SafeWalk: I need help. My last known location (%1$s): %2$s</string>
+    <string name="sos_message_no_location">SOS from SafeWalk: I need help. My location could not be determined. Please call me.</string>
+    <string name="error_no_sms_app">No messaging app found on this phone</string>
+    <string name="error_no_dialer">No phone app found on this phone</string>
+
+    <!-- Phase 10 Movement Detection Strings -->
+    <string name="sensitivity_off">Off</string>
+    <string name="detection_on">Movement detection: on</string>
+    <string name="detection_off">Movement detection: off</string>
+    <string name="detection_no_sensor">Movement detection unavailable: no accelerometer</string>
+    <string name="alert_title_countdown">Possible fall detected</string>
+    <string name="alert_title_test">Test: possible fall detected</string>
+    <string name="alert_message_countdown">Are you OK? If you do not respond, an emergency alert is triggered.</string>
+    <string name="alert_title_expired">Alert not cancelled</string>
+    <string name="alert_message_expired">You did not respond. Open SOS to call or message your emergency contact. SafeWalk cannot send messages by itself and cannot confirm that anyone was notified.</string>
+    <string name="alert_message_expired_test">Test finished. Nothing was saved or sent.</string>
+    <string name="alert_btn_ok">I\'m OK, cancel</string>
+    <string name="alert_btn_dismiss">Dismiss</string>
+    <string name="alert_btn_help">I need help now</string>
+    <string name="alert_btn_open_sos">Open SOS</string>
+    <string name="notif_channel_alert_name">Movement alerts</string>
+    <string name="notif_channel_alert_desc">Shown when SafeWalk detects an unusual movement and waits for your answer</string>
+    <string name="notif_alert_countdown_title">Possible fall detected</string>
+    <string name="notif_alert_test_title">Test alert</string>
+    <string name="notif_alert_countdown_text">Emergency alert in %1$d s unless you cancel</string>
+    <string name="notif_alert_expired_title">Alert not cancelled</string>
+    <string name="notif_alert_expired_text">Tap to open SafeWalk, then call or message your emergency contact</string>
+    <string name="notif_action_ok">I\'m OK</string>
+    <string name="settings_test_alert">Test the movement alert</string>
+    <string name="settings_test_alert_help">Shows the 10-second countdown screen. Nothing is sent or saved.</string>
+</resources>

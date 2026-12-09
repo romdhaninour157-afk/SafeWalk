@@ -1,0 +1,114 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validName(name) {
+      return name is string && name.trim().size() >= 2 && name.trim().size() <= 50;
+    }
+
+    function validPhone(phone) {
+      return phone is string && phone.matches('^\\+?[0-9]{8,15}$');
+    }
+
+    function validDestination(destination) {
+      return destination is string && destination.trim().size() >= 1 && destination.trim().size() <= 100;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+
+      allow create: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['uid', 'fullName', 'email', 'phone', 'createdAt'])
+        && request.resource.data.uid == userId
+        && validName(request.resource.data.fullName)
+        && validPhone(request.resource.data.phone);
+
+      allow update: if isOwner(userId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fullName', 'phone'])
+        && validName(request.resource.data.fullName)
+        && validPhone(request.resource.data.phone);
+
+      allow delete: if isOwner(userId);
+
+      match /emergencyContact/{contactId} {
+        allow read: if isOwner(userId);
+
+        allow create, update: if isOwner(userId)
+          && contactId == 'primary'
+          && request.resource.data.keys().hasOnly(['name', 'phone', 'updatedAt'])
+          && validName(request.resource.data.name)
+          && validPhone(request.resource.data.phone);
+
+        allow delete: if isOwner(userId) && contactId == 'primary';
+      }
+
+      match /journeys/{journeyId} {
+        allow read: if isOwner(userId);
+
+        allow create: if isOwner(userId)
+          && request.resource.data.keys().hasOnly(['destination', 'expectedDurationMin', 'startTime', 'status', 'distanceMeters'])
+          && validDestination(request.resource.data.destination)
+          && request.resource.data.expectedDurationMin is int
+          && request.resource.data.expectedDurationMin >= 5
+          && request.resource.data.expectedDurationMin <= 120
+          && request.resource.data.status == 'ACTIVE'
+          && request.resource.data.distanceMeters == 0;
+
+        // Only an ACTIVE journey can change, and only these fields
+        allow update: if isOwner(userId)
+          && resource.data.status == 'ACTIVE'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'endTime', 'actualDurationMin', 'distanceMeters', 'startLocation'])
+          && request.resource.data.status in ['ACTIVE', 'COMPLETED', 'CANCELLED', 'EMERGENCY']
+          && request.resource.data.distanceMeters is number
+          && request.resource.data.distanceMeters >= 0
+          && request.resource.data.distanceMeters <= 1000000
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['startLocation'])
+              || (!('startLocation' in resource.data) && request.resource.data.startLocation is latlng))
+          && (request.resource.data.status == 'ACTIVE'
+              || (request.resource.data.keys().hasAll(['endTime', 'actualDurationMin'])
+                  && request.resource.data.endTime is timestamp
+                  && request.resource.data.actualDurationMin is int
+                  && request.resource.data.actualDurationMin >= 0));
+
+        allow delete: if isOwner(userId);
+      }
+
+      match /emergencies/{eventId} {
+        allow read: if isOwner(userId);
+
+        allow create: if isOwner(userId)
+          && request.resource.data.keys().hasOnly(['createdAt', 'trigger', 'messageOpened', 'callOpened', 'journeyId', 'location', 'accuracyMeters'])
+          && request.resource.data.keys().hasAll(['createdAt', 'trigger', 'messageOpened', 'callOpened'])
+          && request.resource.data.createdAt is timestamp
+          && request.resource.data.trigger in ['MANUAL', 'MOVEMENT']
+          && request.resource.data.messageOpened is bool
+          && request.resource.data.callOpened is bool
+          && (!('journeyId' in request.resource.data)
+              || (request.resource.data.journeyId is string && request.resource.data.journeyId.size() <= 40))
+          && (!('location' in request.resource.data) || request.resource.data.location is latlng)
+          && (!('accuracyMeters' in request.resource.data)
+              || (request.resource.data.accuracyMeters is number && request.resource.data.accuracyMeters >= 0));
+
+        // Only the two action flags can change after creation
+        allow update: if isOwner(userId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['messageOpened', 'callOpened'])
+          && request.resource.data.messageOpened is bool
+          && request.resource.data.callOpened is bool;
+
+        allow delete: if isOwner(userId);
+      }
+
+      match /{path=**} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

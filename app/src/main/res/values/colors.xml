@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="safewalk_navy">#0B1F3A</color>
+    <color name="safewalk_navy_light">#16325C</color>
+    <color name="safewalk_teal">#14B8A6</color>
+    <color name="safewalk_teal_dark">#0F8F82</color>
+    <color name="safewalk_teal_light">#E0F7F4</color>
+    <color name="safewalk_red">#E53935</color>
+    <color name="safewalk_red_light">#FDECEA</color>
+    <color name="safewalk_gray_light">#EEF1F5</color>
+    <color name="safewalk_divider">#E3E8EF</color>
+    <color name="safewalk_background">#F4F6F9</color>
+    <color name="safewalk_surface">#FFFFFF</color>
+    <color name="safewalk_text_primary">#0B1F3A</color>
+    <color name="safewalk_text_secondary">#5F6B7A</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>
